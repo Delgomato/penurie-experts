@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pénurisation des Experts - Projet de Recherche M2 MAE (2025-2026) - EM Strasbourg</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap');
+
+        :root {
+            --bg-main: #fcfbf9;
+            --primary: #7c2d12;
+            --accent: #d97706;
+            --text-main: #44403c;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+        }
+
+        .tab-active {
+            border-bottom: 3px solid var(--accent);
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(120, 45, 18, 0.08);
+            box-shadow: 0 4px 20px -2px rgba(120, 45, 18, 0.05);
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center space-x-2">
+                    <a href="https://www.em-strasbourg.com/fr" target="_blank" class="hover:opacity-80 transition">
+                        <span class="text-stone-900 font-extrabold text-sm tracking-tight uppercase">
+                            EM STRASBOURG <span class="text-amber-700 font-normal">| MAE</span>
+                        </span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-6 text-xs font-semibold tracking-wider uppercase">
+                    <a href="#direction" class="text-stone-600 hover:text-orange-800 transition">Direction</a>
+                    <a href="#contexte" class="text-stone-600 hover:text-orange-800 transition">Cadre BANI</a>
+                    <a href="#litterature" class="text-stone-600 hover:text-orange-800 transition">Revue Littéraire</a>
+                    <a href="#methode" class="text-stone-600 hover:text-orange-800 transition">Phase Qualitative</a>
+                    <a href="#analyseur" class="bg-orange-800 text-white px-3 py-1.5 rounded-lg hover:bg-amber-700 transition">Simulateur d'Équilibre</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="relative py-16 px-4 text-center overflow-hidden bg-gradient-to-b from-amber-50/40 via-stone-100/30 to-transparent">
+        <div class="max-w-4xl mx-auto text-center mb-10 relative z-10">
+            <div class="flex flex-wrap justify-center items-center gap-3 mb-6">
+                <a href="https://www.em-strasbourg.com/fr" target="_blank" class="inline-block px-3 py-1 text-[10px] font-bold tracking-wider text-amber-900 uppercase bg-amber-100 hover:bg-amber-200 transition rounded-full">
+                    EM STRASBOURG BUSINESS SCHOOL
+                </a>
+                <span class="text-stone-400">•</span>
+                <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-wider text-stone-700 uppercase bg-stone-200 rounded-full">
+                    Promotion M2 MAE Cadre 2025-2026
+                </span>
+            </div>
+            
+            <h1 class="text-4xl md:text-5xl text-stone-900 mb-6 leading-tight font-black">
+                La pénurisation des experts en environnement BANI
+            </h1>
+            <p class="text-base md:text-lg text-stone-600 max-w-3xl mx-auto font-light leading-relaxed">
+                Appréhension managériale, reconfiguration des routines organisationnelles et leviers de robustesse structurelle face à la déperdition des savoirs tacites critiques.
+            </p>
+        </div>
+        
+        <!-- LinkedIn Clickable Bios (Collective of Researchers - Promoted Section) - Expanded block (max-w-6xl) and reduced height (p-5 / gap-4) -->
+        <div class="bg-gradient-to-br from-stone-50/90 to-white/95 border-2 border-amber-950/10 p-5 md:py-5 md:px-6 rounded-[2rem] max-w-6xl mx-auto shadow-md mb-8 hover:border-amber-900/20 transition-all duration-300 relative z-10">
+            <span class="text-[10px] font-extrabold tracking-widest text-amber-800 uppercase block mb-0.5">PORTÉ PAR LE COLLECTIF DE RECHERCHE</span>
+            <h2 class="text-2xl font-black text-stone-950 mb-1">Les Co-auteurs du Mémoire</h2>
+            <p class="text-xs text-stone-500 max-w-2xl mx-auto mb-4 font-light">
+                Quatre profils cadres complémentaires unissant leurs expertises opérationnelles et sectorielles pour modéliser la résilience face à la perte des savoirs.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                
+                <a href="https://www.linkedin.com/in/erwann-h-a3137229/" target="_blank" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-stone-200/50 hover:bg-amber-50/10 hover:border-amber-600 hover:shadow-md transition duration-300 group shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition duration-200">🛡️</span>
+                    <span class="text-base font-bold text-stone-900 group-hover:text-amber-800 transition">Dr Erwann Hamon</span>
+                    <span class="text-[9px] font-bold text-amber-900 uppercase tracking-wider mt-0.5 bg-amber-50 px-2.5 py-1 rounded-full">EDQM • Dr. Ingénieur</span>
+                    <span class="text-xs text-stone-600 mt-2 leading-relaxed font-light">Expertise Cadres Normatifs &amp; Haute Fiabilité (HRO)</span>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/sebastien-joly-823627a3/" target="_blank" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-stone-200/50 hover:bg-amber-50/10 hover:border-amber-600 hover:shadow-md transition duration-300 group shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition duration-200">🏭</span>
+                    <span class="text-base font-bold text-stone-900 group-hover:text-amber-800 transition">Sébastien Joly</span>
+                    <span class="text-[9px] font-bold text-amber-900 uppercase tracking-wider mt-0.5 bg-amber-50 px-2.5 py-1 rounded-full">Heineken France</span>
+                    <span class="text-xs text-stone-600 mt-2 leading-relaxed font-light">Management Opérationnel de l'Industrie Lourde</span>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/christophe-bourlier/" target="_blank" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-stone-200/50 hover:bg-amber-50/10 hover:border-amber-600 hover:shadow-md transition duration-300 group shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition duration-200">🤝</span>
+                    <span class="text-base font-bold text-stone-900 group-hover:text-amber-800 transition">Christophe Bourlier</span>
+                    <span class="text-[9px] font-bold text-amber-900 uppercase tracking-wider mt-0.5 bg-amber-50 px-2.5 py-1 rounded-full">Direction de site</span>
+                    <span class="text-xs text-stone-600 mt-2 leading-relaxed font-light">Management Humain &amp; Insertion Sociale Solidaire</span>
+                </a>
+                
+                <a href="https://www.linkedin.com/in/thomas-godel/?locale=fr" target="_blank" class="flex flex-col items-center text-center p-4 rounded-2xl bg-white border border-stone-200/50 hover:bg-amber-50/10 hover:border-amber-600 hover:shadow-md transition duration-300 group shadow-sm">
+                    <span class="text-4xl mb-2 group-hover:scale-110 transition duration-200">📈</span>
+                    <span class="text-base font-bold text-stone-900 group-hover:text-amber-800 transition">Thomas Godel</span>
+                    <span class="text-[9px] font-bold text-amber-900 uppercase tracking-wider mt-0.5 bg-amber-50 px-2.5 py-1 rounded-full">Socomec Group</span>
+                    <span class="text-xs text-stone-600 mt-2 leading-relaxed font-light">Management Stratégique, Compétitivité &amp; Rentabilité</span>
+                </a>
+                
+            </div>
+        </div>
+
+        <!-- Directeur de Recherche & Laboratoire Section (Styled according to image_9789b6.png) - No link on unistra text -->
+        <div id="direction" class="max-w-5xl mx-auto mb-12 bg-[#f8f5f0] border border-[#e9e3db] p-8 rounded-[2rem] transition-all duration-300 relative z-10">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-left space-y-3 flex-1">
+                    <span class="text-[10px] font-extrabold tracking-widest text-[#7c2d12] uppercase block">DIRECTION SCIENTIFIQUE DU MÉMOIRE</span>
+                    <h2 class="text-2xl font-extrabold text-stone-950 flex flex-wrap items-center gap-3">
+                        <span>Pr. Jean-Philippe Bootz</span>
+                        <a href="https://www.linkedin.com/in/jean-philippe-bootz-0152b883/" target="_blank" class="inline-flex items-center gap-1.5 text-[11px] font-medium text-stone-600 bg-white/90 px-2.5 py-1 rounded-md border border-[#e9e3db] hover:bg-stone-50 transition">
+                            LinkedIn <span class="text-xs text-stone-400">🔗</span>
+                        </a>
+                    </h2>
+                    <p class="text-sm text-stone-600 leading-relaxed font-light">
+                        Professeur des Universités, Spécialiste mondial du <strong class="text-stone-800 font-semibold">Knowledge Management (KM)</strong> et des communautés de pratique. Directeur de l'Executive MBA et responsable académique d'excellence.
+                    </p>
+                </div>
+                <div class="md:border-l md:border-[#e9e3db] md:pl-8 text-center md:text-right flex-shrink-0 md:w-80">
+                    <span class="text-[10px] font-extrabold tracking-widest text-[#8c857b] uppercase block mb-1">UNITÉ DE RECHERCHE RATTACHÉE</span>
+                    <div class="group block">
+                        <span class="text-sm font-bold text-[#5c1d06] block">Laboratoire Humanis</span>
+                        <span class="text-xs font-semibold text-[#8c857b] block">UR 7306 • Université de Strasbourg</span>
+                    </div>
+                    <a href="https://www.em-strasbourg.com/fr/recherche/laboratoires-de-recherche/laboratoire-humanis" target="_blank" class="inline-block mt-4 text-[10px] font-extrabold tracking-wider text-[#7c2d12] uppercase border border-[#e3dcd3] bg-white px-4 py-2 rounded-full hover:bg-[#FAF6F0] transition">
+                        Découvrir le Laboratoire 🌐
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+
+        <!-- SECTION 1: CONTEXTE BANI -->
+        <section id="contexte" class="mb-24 scroll-mt-20">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-stone-900 border-b pb-4 border-stone-200">I. Changement de Paradigme : De VUCA à BANI</h2>
+                <p class="text-stone-600 max-w-3xl leading-relaxed">
+                    Le concept de monde BANI (Cascio, 2020) modélise la transition d'un monde complexe mais décryptable (VUCA) à un cadre de rupture marqué par la friabilité systémique (*Brittleness*). La perte accidentelle ou démographique d'un expert unique constitue la manifestation la plus critique de cette friabilité.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="glass-card p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold mb-6 text-orange-900">VUCA vs BANI : Évaluation du Risque</h3>
+                    <div class="chart-container">
+                        <canvas id="banyChart"></canvas>
+                    </div>
+                </div>
+                <div class="space-y-4">
+                    <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
+                        <h4 class="font-bold text-stone-800 mb-1">B - Brittle (Fragile)</h4>
+                        <p class="text-sm text-stone-500">L'organisation performe en apparence, mais la dépendance à un seul expert crée un risque d'interruption immédiate en cas de départ abrupt.</p>
+                    </div>
+                    <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
+                        <h4 class="font-bold text-stone-800 mb-1">A - Anxious (Anxieux)</h4>
+                        <p class="text-sm text-stone-500">La peur de l'erreur paralyse la ligne décisionnelle opérationnelle intermédiaire qui ne dispose pas de la mémoire tacite nécessaire pour improviser.</p>
+                    </div>
+                    <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
+                        <h4 class="font-bold text-stone-800 mb-1">N - Non-linear (Non-linéaire)</h4>
+                        <p class="text-sm text-stone-500">Une cause minime (le départ d'un unique technicien ou soignant) produit une conséquence stratégique catastrophique et disproportionnée.</p>
+                    </div>
+                    <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
+                        <h4 class="font-bold text-stone-800 mb-1">I - Incomprehensible (Incompréhensible)</h4>
+                        <p class="text-sm text-stone-500">Le flot de données et de procédures désorganise l'action de terrain. L'expertise humaine tacite reste le seul interprète valide du chaos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: REVUE DE LITTERATURE DYNAMIQUE -->
+        <section id="litterature" class="mb-24 scroll-mt-20">
+            <div class="mb-12 text-center">
+                <h2 class="text-3xl font-bold mb-4 text-stone-900">II. Socle Académique & Revue de Littérature (2020-2026)</h2>
+                <p class="text-stone-500 max-w-2xl mx-auto font-light">
+                    Synthèse structurée des modèles théoriques mobilisés pour articuler la dynamique des routines organisationnelles et les transferts de savoirs.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center mb-8 gap-2 border-b border-stone-200">
+                <button onclick="showTab('tab1')" id="btn-tab1" class="px-5 py-3 text-sm font-semibold transition tab-active">Fragilité & Risque</button>
+                <button onclick="showTab('tab2')" id="btn-tab2" class="px-5 py-3 text-sm font-semibold transition text-stone-400">Savoir Tacite (SECI)</button>
+                <button onclick="showTab('tab3')" id="btn-tab3" class="px-5 py-3 text-sm font-semibold transition text-stone-400">Routines (Feldman)</button>
+                <button onclick="showTab('tab4')" id="btn-tab4" class="px-5 py-3 text-sm font-semibold transition text-stone-400">Robustesse & Antifragilité</button>
+            </div>
+
+            <div id="content-tab1" class="fade-in space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-6">
+                        <h3 class="text-2xl font-bold text-orange-950">Vulnérabilité Cognitive & Coûts Cachés</h3>
+                        <p class="text-stone-600 leading-relaxed">
+                            Les travaux de <strong>Massingham (2020, 2021)</strong> démontrent que le risque de perte de connaissances (*Knowledge Loss Risk*) engendre des fossés opérationnels drastiques. Cette perte est mesurée par la théorie socio-économique de <strong>Savall & Zardet (2024)</strong> sous la forme de coûts cachés (absentéisme de surcharge, micro-arrêts de production, temps de régulation rallongés et perte d'opportunités).
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="p-4 bg-stone-100 rounded-xl border border-stone-200/50">
+                                <span class="text-xs uppercase tracking-widest text-amber-800 font-bold">Massingham (2020)</span>
+                                <p class="text-sm mt-1 text-stone-600">Le départ d'experts s'accompagne d'une atrophie de la capacité d'apprentissage globale de l'entreprise.</p>
+                            </div>
+                            <div class="p-4 bg-stone-100 rounded-xl border border-stone-200/50">
+                                <span class="text-xs uppercase tracking-widest text-amber-800 font-bold">Savall (2024)</span>
+                                <p class="text-sm mt-1 text-stone-600">Les départs d'experts provoquent une incompétence résiduelle coûteuse et une surcharge des équipes.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50/50 p-6 rounded-2xl border border-amber-200/40 flex flex-col justify-center text-center">
+                        <div class="text-4xl mb-3">⚠️</div>
+                        <h4 class="font-bold text-amber-950 mb-2">Alerte Épistémique</h4>
+                        <p class="text-sm text-stone-600 leading-relaxed">L'organisation moderne sanctuarise l'expert au détriment du collectif. C'est le virus Taylorien-Fayolien-Webérien qui resurgit sous forme de silos d'expertise.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-tab2" class="hidden fade-in">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="space-y-4">
+                        <h3 class="text-2xl font-bold text-orange-950">Le Paradoxe de la Socialisation de Nonaka</h3>
+                        <p class="text-stone-600 leading-relaxed">
+                            Michael Polanyi a posé la règle empirique : <em>"Nous savons plus que ce que nous pouvons dire"</em>. Le modèle SECI de <strong>Nonaka & Hirose (2020)</strong> rappelle que la création de valeur réside dans la conversion active du savoir tacite en savoir explicite.
+                        </p>
+                        <p class="text-sm text-stone-500 italic border-l-2 border-stone-300 pl-4">
+                            En période de télétravail ou de restructurations brusques, la phase de Socialisation (partage de tacite à tacite par compagnonnage) s'érode, coupant le flux d'alimentation de la mémoire organisationnelle brute.
+                        </p>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="seciChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-tab3" class="hidden fade-in">
+                <div class="bg-white p-8 rounded-3xl border border-stone-100 shadow-sm">
+                    <h3 class="text-2xl font-bold text-orange-950 mb-6 text-center">Dualité des Routines : Ostensif vs Performatif</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                        <div class="p-6 border border-stone-200 rounded-2xl bg-stone-50/50">
+                            <h4 class="font-bold text-stone-800 mb-2 text-xs uppercase tracking-widest text-amber-800">1. L'Aspect Ostensif</h4>
+                            <p class="text-sm text-stone-500 mb-3 italic">La règle sur le papier</p>
+                            <p class="text-sm text-stone-600">Procédures fixes, manuels de qualité, codes et architectures d'IA. Rigide et incapable de s'auto-corriger en dehors de son algorithme initial.</p>
+                        </div>
+                        <div class="flex flex-col items-center justify-center p-4">
+                            <span class="text-2xl font-bold text-amber-700">➔ Reconfiguration ➔</span>
+                            <span class="text-xs text-stone-400 mt-2 text-center">Capacités Dynamiques (Teece, 2020)</span>
+                        </div>
+                        <div class="p-6 border border-amber-900/10 rounded-2xl bg-amber-50/10">
+                            <h4 class="font-bold text-amber-950 mb-2 text-xs uppercase tracking-widest text-amber-800">2. L'Aspect Performatif</h4>
+                            <p class="text-sm text-amber-800 mb-3 italic">La pratique vivante de l'expert</p>
+                            <p class="text-sm text-stone-600">Ajustements quotidiens, contournements productifs, improvisation face à l'imprévu BANI. C'est cette dimension agile qui disparaît lors du départ d'un expert.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="content-tab4" class="hidden fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-8 bg-stone-900 text-stone-100 rounded-3xl">
+                        <h3 class="text-xl font-bold mb-4 text-amber-400">Le Levier de la Capacitation (Operator 5.0)</h3>
+                        <p class="text-sm leading-relaxed opacity-90 mb-6 text-stone-300">
+                            Le concept d'<strong>Operator 5.0 (Romero et al., 2020)</strong> ne cherche pas à remplacer l'humain mais à le capaciter via des béquilles cognitives (IA, interfaces guidées). Le défi est d'utiliser ces outils comme un <em>échafaudage</em> temporaire d'apprentissage plutôt que comme une prothèse intellectuelle anesthésiante.
+                        </p>
+                        <div class="h-px bg-stone-800 w-full mb-6"></div>
+                        <h3 class="text-xl font-bold mb-4 text-amber-400">Le Cross-Training Stratégique</h3>
+                        <p class="text-sm leading-relaxed opacity-90 text-stone-300">
+                            Pour contrer la friabilité, l'organisation déploie de la polyvalence cognitive planifiée. Elle accepte une légère baisse d'efficience immédiate pour acquérir une redondance fonctionnelle essentielle.
+                        </p>
+                    </div>
+                    <div class="p-8 border border-stone-200 rounded-3xl bg-white">
+                        <h3 class="text-xl font-bold mb-6 text-stone-800">Le Continuum de Survie de Nassim Taleb</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-stone-50 rounded-xl border border-stone-150">
+                                <span class="font-bold text-red-600 text-sm">Le Fragile :</span>
+                                <p class="text-xs text-stone-500 mt-1">S'effondre de manière non linéaire au départ d'un seul expert critique.</p>
+                            </div>
+                            <div class="p-4 bg-stone-50 rounded-xl border border-stone-150">
+                                <span class="font-bold text-amber-700 text-sm">Le Robust :</span>
+                                <p class="text-xs text-stone-500 mt-1">Résiste temporairement au choc des départs en imposant des règles rigides.</p>
+                            </div>
+                            <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/40">
+                                <span class="font-bold text-orange-950 text-sm">L'Antifragile :</span>
+                                <p class="text-xs text-stone-600 mt-1">Profite de chaque restructuration ou départ pour reconfigurer intelligemment ses routines et moderniser son socle opérationnel.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: METHODOLOGIE DE LA PHASE QUALITATIVE -->
+        <section id="methode" class="mb-24 scroll-mt-20">
+            <div class="mb-12">
+                <h2 class="text-3xl font-bold mb-4 text-stone-900 border-b pb-4 border-stone-200">III. Méthodologie : Guide d'Entretien Semi-Directif Interactif</h2>
+                <p class="text-stone-600 max-w-3xl leading-relaxed">
+                    Afin d'explorer la transmission des savoirs tacites et le risque de fragilisation sur nos 4 terrains d'études (<em>Industrie lourde, Médico-social, Secteur public, Secteur privé commercial</em>), nous avons déployé un guide d'entretien qualitatif structuré en 5 étapes.
+                </p>
+            </div>
+
+            <!-- Interactive Interview Steps Navigator -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                
+                <!-- Steps selection menu -->
+                <div class="lg:col-span-4 space-y-2">
+                    <p class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4 px-2">Phases de l'entretien</p>
+                    
+                    <button onclick="showPhase(1)" id="btn-phase1" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group active-phase-btn">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">1</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Diagnostic Terrestre</h4>
+                                <span class="text-[10px] text-stone-500">Durée estimée : 10 min</span>
+                            </div>
+                        </div>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                    </button>
+
+                    <button onclick="showPhase(2)" id="btn-phase2" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">2</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Fragilité & Coûts Cachés</h4>
+                                <span class="text-[10px] text-stone-500">Durée estimée : 15 min</span>
+                            </div>
+                        </div>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                    </button>
+
+                    <button onclick="showPhase(3)" id="btn-phase3" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">3</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Dynamique des Routines</h4>
+                                <span class="text-[10px] text-stone-500">Durée estimée : 15 min</span>
+                            </div>
+                        </div>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                    </button>
+
+                    <button onclick="showPhase(4)" id="btn-phase4" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">4</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Technologie & Capacitation</h4>
+                                <span class="text-[10px] text-stone-500">Durée estimée : 10 min</span>
+                            </div>
+                        </div>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                    </button>
+
+                    <button onclick="showPhase(5)" id="btn-phase5" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">5</span>
+                            <div>
+                                <h4 class="font-bold text-sm text-stone-900">Clôture & Résilience</h4>
+                                <span class="text-[10px] text-stone-500">Durée estimée : 5 min</span>
+                            </div>
+                        </div>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                    </button>
+                </div>
+
+                <!-- Phase Details Display -->
+                <div class="lg:col-span-8 bg-white border border-stone-200/60 p-8 rounded-3xl shadow-sm min-h-[480px] flex flex-col justify-between">
+                    <div id="phase-content-area" class="fade-in space-y-6">
+                        <!-- Content populated by Javascript dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SECTION 4: SIMULATEUR D'EQUILIBRE COGNITIF ORGANISATIONNEL -->
+        <section id="analyseur" class="mb-24 scroll-mt-20">
+            <div class="bg-stone-100 p-8 md:p-12 rounded-[2.5rem] border border-stone-200">
+                <div class="max-w-3xl mx-auto text-center mb-12">
+                    <span class="text-xs font-bold uppercase tracking-widest text-amber-900">Dashboard de Simulation</span>
+                    <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">Simulateur d'Équilibre Cognitif Organisationnel</h2>
+                    <p class="text-stone-600 text-sm md:text-base max-w-2xl mx-auto">
+                        Pilotez l'arbitrage critique entre technologie, dynamique sociale et turbulence externe pour mesurer l'antifragilité réelle de votre organisation en monde BANI.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Sliders panel -->
+                    <div class="lg:col-span-5 bg-white p-6 rounded-2xl border border-stone-200/60 shadow-sm flex flex-col justify-between space-y-6">
+                        <h3 class="font-bold text-stone-900 text-lg border-b pb-3 border-stone-150">Paramètres Opérationnels</h3>
+                        
+                        <!-- Slider 1 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-bold uppercase text-stone-500 tracking-wider">Adoption de l'IA Générative (GenAI)</label>
+                                <span id="label-val-ia" class="text-xs font-semibold px-2 py-0.5 bg-orange-100 text-orange-950 rounded">40%</span>
+                            </div>
+                            <input type="range" id="sim-ia" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-800" min="0" max="100" value="40">
+                            <p class="text-[10px] text-stone-400 mt-1 italic">Intégration d'outils d'assistance et de codification de procédures.</p>
+                        </div>
+
+                        <!-- Slider 2 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-bold uppercase text-stone-500 tracking-wider">Socialisation & Cross-Training</label>
+                                <span id="label-val-social" class="text-xs font-semibold px-2 py-0.5 bg-orange-100 text-orange-950 rounded">30%</span>
+                            </div>
+                            <input type="range" id="sim-social" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-800" min="0" max="100" value="30">
+                            <p class="text-[10px] text-stone-400 mt-1 italic">Intensité du compagnonnage physique, rotation de postes, mentorat.</p>
+                        </div>
+
+                        <!-- Slider 3 -->
+                        <div>
+                            <div class="flex justify-between mb-2">
+                                <label class="text-xs font-bold uppercase text-stone-500 tracking-wider">Turbulence du Marché (Index BANI)</label>
+                                <span id="label-val-bani" class="text-xs font-semibold px-2 py-0.5 bg-orange-100 text-orange-950 rounded">50%</span>
+                            </div>
+                            <input type="range" id="sim-bani" class="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-orange-800" min="0" max="100" value="50">
+                            <p class="text-[10px] text-stone-400 mt-1 italic">Niveau d'anxiété et de non-linéarité réglementaire et conjoncturelle.</p>
+                        </div>
+                    </div>
+
+                    <!-- Metrics display panel -->
+                    <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-stone-200/60 shadow-sm flex flex-col justify-between">
+                        <div class="space-y-6">
+                            <h3 class="font-bold text-stone-900 text-lg border-b pb-3 border-stone-150">Balance de l'Équilibre Organisationnel</h3>
+                            
+                            <!-- Metric 1 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-stone-700">1. Efficience Opérationnelle Immédiate</span>
+                                    <span id="score-efficiency" class="text-stone-900 font-mono">0%</span>
+                                </div>
+                                <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                    <div id="bar-efficiency" class="bg-amber-500 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <p class="text-[10px] text-stone-400">Vitesse d'exécution et autonomie procédurale immédiate des juniors.</p>
+                            </div>
+
+                            <!-- Metric 2 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-stone-700">2. Érosion de la Mémoire Tacite Profonde</span>
+                                    <span id="score-erosion" class="text-stone-900 font-mono">0%</span>
+                                </div>
+                                <div class="w-full bg-stone-100 h-3 rounded-full overflow-hidden">
+                                    <div id="bar-erosion" class="bg-red-500 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <p class="text-[10px] text-stone-400">Perte d'esprit critique et d'ajustement performatif par sur-dépendance technologique.</p>
+                            </div>
+
+                            <!-- Metric 3 -->
+                            <div class="space-y-1">
+                                <div class="flex justify-between text-xs font-bold">
+                                    <span class="text-stone-700">3. Antifragilité Organisationnelle (Résilience dynamique)</span>
+                                    <span id="score-antifragility" class="text-stone-900 font-mono">0%</span>
+                                </div>
+                                <div class="w-full bg-stone-100 h-4 rounded-full overflow-hidden">
+                                    <div id="bar-antifragility" class="bg-emerald-600 h-full transition-all duration-300 rounded-full" style="width: 0%"></div>
+                                </div>
+                                <p class="text-[10px] text-stone-400">Aptitude à ressortir renforcé et à s'adapter face aux perturbations non linéaires.</p>
+                            </div>
+                        </div>
+
+                        <!-- Dynamic Advisory Text Area -->
+                        <div class="mt-8 p-5 rounded-xl border transition-colors duration-300 flex items-start space-x-3" id="diagnostic-panel-area">
+                            <span class="text-2xl mt-0.5" id="diagnostic-icon">💡</span>
+                            <div>
+                                <h4 class="font-bold text-xs uppercase tracking-wider text-stone-800" id="diagnostic-title">Analyse Conseil</h4>
+                                <p class="text-xs text-stone-600 mt-1 leading-relaxed" id="diagnostic-desc">
+                                    Ajustez les paramètres opérationnels pour lancer le modèle prédictif du comité de direction.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-stone-950 text-stone-400 py-16 px-4">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 items-center border-t border-stone-800 pt-12">
+            <div>
+                <p class="text-xs font-semibold text-stone-200">
+                    © 2025-2026 Projet de Mémoire MAE Cadre 
+                </p>
+                <p class="text-[11px] mt-2 text-stone-400 leading-relaxed">
+                    Délivré par l'<strong><a href="https://www.em-strasbourg.com/fr" target="_blank" class="text-amber-500 hover:underline">EM Strasbourg Business School</a></strong>, 
+                    en collaboration avec l'<strong><a href="https://www.iae-france.fr/ecoles/em-strasbourg/" target="_blank" class="text-amber-500 hover:underline">IAE Strasbourg</a></strong> | <strong><a href="https://www.unistra.fr/fr" target="_blank" class="text-amber-500 hover:underline font-bold">Université de Strasbourg</a></strong>.
+                </p>
+                <p class="text-[10px] mt-1 text-stone-500 italic">
+                    Recherche dirigée par <a href="https://www.linkedin.com/in/jean-philippe-bootz-0152b883/" target="_blank" class="hover:underline">Pr. Jean-Philippe Bootz</a> au sein du <a href="https://www.em-strasbourg.com/fr/recherche/laboratoires-de-recherche/laboratoire-humanis" target="_blank" class="hover:underline">Laboratoire Humanis (UR 7306)</a>.
+                </p>
+            </div>
+            <div class="flex md:justify-end space-x-6 text-[9px] font-bold uppercase tracking-widest text-stone-600">
+                <a href="https://www.em-strasbourg.com/fr" target="_blank" class="hover:text-amber-500 transition">EM Strasbourg</a>
+                <span>•</span>
+                <a href="https://www.em-strasbourg.com/fr/recherche/laboratoires-de-recherche/laboratoire-humanis" target="_blank" class="hover:text-amber-500 transition">Humanis</a>
+                <span>•</span>
+                <span>Routines Dynamiques</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- Navigation Tabs Logic ---
+        function showTab(tabId) {
+            const tabs = ['tab1', 'tab2', 'tab3', 'tab4'];
+            tabs.forEach(id => {
+                document.getElementById(`content-${id}`).classList.add('hidden');
+                document.getElementById(`btn-${id}`).classList.remove('tab-active');
+                document.getElementById(`btn-${id}`).classList.add('text-stone-400');
+            });
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            document.getElementById(`btn-${tabId}`).classList.add('tab-active');
+            document.getElementById(`btn-${tabId}`).classList.remove('text-stone-400');
+        }
+
+        // --- Expanded Qualitative Steps Content Database ---
+        const phasesData = {
+            1: {
+                title: "Phase 1 : Profil & Alignement Contextuel",
+                tag: "PHASE EXPLORATOIRE D'ALIGNEMENT",
+                goal: "Poser le cadre sécurisant de l'anonymat, situer l'interviewé dans l'organigramme décisionnel, et mesurer sa perméabilité aux oscillations du marché macroéconomique.",
+                savall: "Identification préalable de la structure opérationnelle et des zones historiques de frictions RH (départs récents, ancienneté globale).",
+                nonaka: "Analyse du profil individuel en tant que récepteur potentiel ou émetteur de savoir tacite critique.",
+                questions: [
+                    "Décrivez brièvement votre fonction opérationnelle et votre périmètre décisionnel au sein de l'organisation. Depuis quand pilotez-vous cette structure ?",
+                    "Comment observez-vous les variations brutales ou imprévisibles de l'économie (le cadre 'BANI') dans vos activités quotidiennes de gestionnaire ?"
+                ],
+                probes: [
+                    "Sentez-vous que les cycles de crise sont plus courts et moins déchiffrables qu'il y a 5 ans ?",
+                    "Comment votre management gère-t-il la pression psychologique liée à la prise de décision rapide ?"
+                ],
+                verbatims: "« Tout va très vite, l'anxiété est palpable chez mes managers de service, on navigue à vue chaque trimestre. »"
+            },
+            2: {
+                title: "Phase 2 : Fragilité Systémique & Diagnostic des Coûts Cachés",
+                tag: "MESURE DE LA VULNÉRABILITÉ (SAVALL)",
+                goal: "Évaluer quantitativement et qualitativement l'existence d'experts uniques constituant un goulot d'étranglement stratégique et traquer les coûts indirects générés par leur déperdition.",
+                savall: "Mesure de la non-productivité, des temps d'incompétence résiduelle et de régulation, des pertes de qualité opérationnelle dues à la non-transmission.",
+                nonaka: "Symptomatologie de la perte du flux tacite : lorsque l'unique détenteur du geste technique s'absente, le processus s'immobilise.",
+                questions: [
+                    "Si l'un de vos experts clés devait brusquement cesser son activité demain matin, quel processus s'arrêterait de manière critique ?",
+                    "Pouvez-vous me décrire un départ ou une absence critique vécue récemment et détailler ses répercussions directes et indirectes ?"
+                ],
+                probes: [
+                    "Quels ont été les surcoûts en termes de surcharge de travail pour le reste de l'équipe (stress, heures supp, absentéisme de surcroît) ?",
+                    "Combien de temps l'organisation a-t-elle perdu en régulations internes pour stabiliser l'activité suite à ce départ ?"
+                ],
+                verbatims: "« Quand notre chef d'atelier de maintenance est parti, la ligne de convoyage est restée à l'arrêt pendant 3 jours car il était le seul à connaître l'étalonnage physique des capteurs. »"
+            },
+            3: {
+                title: "Phase 3 : Routines & Socialisation du Savoir",
+                tag: "DYNAMIQUE DU MODÈLE SECI ET ROUTINES PERFORMANTES",
+                goal: "Analyser comment l'organisation tente de forger une flexibilité collective par le cross-training ou la rotation de postes, et observer les mécanismes de transformation du savoir incarné.",
+                savall: "Reconnaissance de l'effort investi dans la formation interne comme un investissement immatériel luttant contre l'incurie.",
+                nonaka: "Cartographie de la socialisation active (compagnonnage, mentorat) pour extérioriser le savoir tacite en guides explicites durables.",
+                questions: [
+                    "Quelles stratégies déployez-vous pour que le savoir critique ne reste pas confiné dans la tête de vos experts uniques ?",
+                    "Comment favorisez-vous le cross-training (la polyvalence) au sein de vos équipes, et quels freins rencontrez-vous ?"
+                ],
+                probes: [
+                    "Les experts acceptent-ils facilement de transmettre leur savoir-faire ou observez-vous des stratégies de rétention d'information ?",
+                    "Comment est vécue la rotation de poste par les collaborateurs généralistes ? (sentiment de fatigue ou sentiment d'évolution ?)"
+                ],
+                verbatims: "« Le compagnonnage est notre clé, mais avec l'accélération du turn-over, les experts n'ont plus le temps de former les jeunes recrues, le flux de transmission se brise. »"
+            },
+            4: {
+                title: "Phase 4 : Échafaudage Technologique & Operator 5.0",
+                tag: "CAPACITATION COGNITIVE & COMPLAISANCE AUTOMATISÉE",
+                goal: "Évaluer l'usage de la technologie (LLM, IA, systèmes anti-erreurs) pour assister un novice sur des tâches expertes, tout en mesurant le risque d'atrophie à terme de l'esprit critique humain.",
+                savall: "Optimisation de l'efficience opérationnelle immédiate par l'usage d'outils digitaux pour court-circuiter l'incurie.",
+                nonaka: "Utilisation de la base de connaissance digitale comme support de conversion explicite-explicite (Combinaison), tout en testant son échec lors de la ré-internalisation tacite.",
+                questions: [
+                    "Quelle est la place des outils d'IA ou des systèmes d'aide à la décision pour aider des profils juniors à réaliser des tâches expertes ?",
+                    "Observez-vous des situations où le collaborateur fait une confiance excessive à la machine au détriment de son bon sens de terrain ?"
+                ],
+                probes: [
+                    "L'outil technologique permet-il un réel apprentissage ou agit-il simplement comme une béquille temporaire sans valeur de rétention ?",
+                    "Où s'arrête le rôle de l'IA face à un imprévu physique hors procédure ?"
+                ],
+                verbatims: "« L'IA résout nos fiches de dépannage standard en 2 secondes, mais le jour où une panne inédite survient, l'opérateur junior est totalement paralysé si l'expert n'est pas derrière lui. »"
+            },
+            5: {
+                title: "Phase 5 : Clôture & Vision de la Résilience",
+                tag: "PROSPECTIVE STRATÉGIQUE (ANTIFRAGILITÉ)",
+                goal: "Synthétiser le positionnement stratégique global de l'organisation face aux crises, et évaluer si les processus tendent vers une résilience passive ou une véritable évolution antifragile.",
+                savall: "Mesure de la maturité managériale : l'entreprise apprend-elle de ses crises ou subit-elle de manière récurrente les mêmes dysfonctionnements coûts-cachés ?",
+                nonaka: "Pérennisation d'une structure auto-apprenante où le savoir tacite est sanctuarisé comme un actif stratégique majeur de la RBV.",
+                questions: [
+                    "Pour conclure, diriez-vous que votre organisation est plutôt dans une dynamique de survie (retrouver son état initial) ou d'évolution (profiter de chaque départ ou crise pour se réinventer) ?",
+                    "Y a-t-il un élément crucial que nous n'avons pas abordé pour sécuriser durablement la transmission de votre capital de connaissances ?"
+                ],
+                probes: [
+                    "Quelles seraient les trois décisions prioritaires à prendre pour immuniser votre structure contre la perte de savoir-faire ?",
+                    "Comment évaluez-vous le moral de vos troupes face à ces enjeux de spécialisation ?"
+                ],
+                verbatims: "« Les crises successives nous forcent à nous réinventer, mais sans une gouvernance claire de notre patrimoine intellectuel, nous resterons dans une résilience précaire. »"
+            }
+        };
+
+        function showPhase(phaseNum) {
+            // Update active states on step buttons
+            for (let i = 1; i <= 5; i++) {
+                const btn = document.getElementById(`btn-phase${i}`);
+                if (i === phaseNum) {
+                    btn.classList.add('border-amber-600', 'bg-amber-50/10', 'active-phase-btn');
+                    btn.querySelector('.w-8').classList.add('bg-amber-800', 'text-white');
+                    btn.querySelector('.w-8').classList.remove('bg-stone-100', 'text-stone-700');
+                } else {
+                    btn.classList.remove('border-amber-600', 'bg-amber-50/10', 'active-phase-btn');
+                    btn.querySelector('.w-8').classList.remove('bg-amber-800', 'text-white');
+                    btn.querySelector('.w-8').classList.add('bg-stone-100', 'text-stone-700');
+                }
+            }
+
+            const data = phasesData[phaseNum];
+            const contentArea = document.getElementById('phase-content-area');
+
+            // Render details
+            contentArea.innerHTML = `
+                <div class="space-y-4">
+                    <span class="inline-block px-3 py-1 bg-orange-100 text-orange-950 font-bold tracking-widest uppercase text-[10px] rounded-md">${data.tag}</span>
+                    <h3 class="text-2xl font-bold text-stone-900">${data.title}</h3>
+                    <p class="text-sm text-stone-600 leading-relaxed"><strong class="text-stone-800 font-semibold">Objectif de la phase :</strong> ${data.goal}</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-stone-50 rounded-2xl border border-stone-200/50">
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-800 uppercase tracking-widest block">Ancrage Savall (ISEOR)</span>
+                            <p class="text-xs text-stone-500 mt-1">${data.savall}</p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] font-bold text-amber-800 uppercase tracking-widest block">Modèle SECI (Nonaka)</span>
+                            <p class="text-xs text-stone-500 mt-1">${data.nonaka}</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <span class="text-xs font-bold text-stone-800 block uppercase tracking-wider">💡 Questions majeures du guide :</span>
+                        <ul class="space-y-2">
+                            ${data.questions.map(q => `<li class="text-xs text-stone-700 bg-white border border-stone-100 p-3 rounded-lg shadow-sm font-medium flex items-start"><span class="text-amber-600 mr-2">❓</span>${q}</li>`).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="space-y-3 pt-2">
+                        <span class="text-xs font-bold text-stone-800 block uppercase tracking-wider">➔ Relances stratégiques de l'enquêteur :</span>
+                        <ul class="space-y-1.5 pl-4 list-disc text-xs text-stone-500">
+                            ${data.probes.map(p => `<li>${p}</li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-4 mt-6 border-t border-stone-150">
+                    <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest block mb-1">Verbatim type attendu sur le terrain :</span>
+                    <p class="text-xs italic text-orange-950 bg-orange-50/40 p-3 rounded-xl border border-orange-100/30">${data.verbatims}</p>
+                </div>
+            `;
+        }
+
+        // --- Chart Configuration ---
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Render first phase initially
+            showPhase(1);
+
+            // 1. Radar Chart VUCA vs BANI
+            const ctxBani = document.getElementById('banyChart').getContext('2d');
+            new Chart(ctxBani, {
+                type: 'radar',
+                data: {
+                    labels: ['Fragilité (B)', 'Anxiété (A)', 'Non-linéarité (N)', 'Incompréhension (I)'],
+                    datasets: [{
+                        label: 'Monde BANI (Post-2020)',
+                        data: [90, 85, 75, 80],
+                        fill: true,
+                        backgroundColor: 'rgba(217, 119, 6, 0.15)',
+                        borderColor: '#d97706',
+                        pointBackgroundColor: '#d97706',
+                        borderWidth: 2
+                    }, {
+                        label: 'Monde VUCA (Années 2000-2020)',
+                        data: [45, 55, 60, 50],
+                        fill: true,
+                        backgroundColor: 'rgba(124, 45, 18, 0.15)',
+                        borderColor: '#7c2d12',
+                        pointBackgroundColor: '#7c2d12',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            angleLines: { display: true },
+                            suggestedMin: 0,
+                            suggestedMax: 100,
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 10 } } }
+                    }
+                }
+            });
+
+            // 2. Polar Area SECI Model
+            const ctxSeci = document.getElementById('seciChart').getContext('2d');
+            new Chart(ctxSeci, {
+                type: 'polarArea',
+                data: {
+                    labels: ['Socialisation (Tacite→Tacite)', 'Externalisation (Tacite→Explicite)', 'Combinaison (Explicite→Explicite)', 'Internalisation (Explicite→Tacite)'],
+                    datasets: [{
+                        data: [85, 45, 60, 35],
+                        backgroundColor: [
+                            'rgba(124, 45, 18, 0.75)',
+                            'rgba(217, 119, 6, 0.75)',
+                            'rgba(245, 158, 11, 0.75)',
+                            'rgba(251, 191, 36, 0.75)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: { ticks: { display: false } }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 9 } } }
+                    }
+                }
+            });
+
+            // --- Risk Analyzer Calculations & Logic ---
+            const simIa = document.getElementById('sim-ia');
+            const simSocial = document.getElementById('sim-social');
+            const simBani = document.getElementById('sim-bani');
+
+            function calculateEquilibrium() {
+                const ia = parseInt(simIa.value);
+                const social = parseInt(simSocial.value);
+                const bani = parseInt(simBani.value);
+
+                // Update text display on range outputs
+                document.getElementById('label-val-ia').innerText = ia + '%';
+                document.getElementById('label-val-social').innerText = social + '%';
+                document.getElementById('label-val-bani').innerText = bani + '%';
+
+                // Core Logic Calculations:
+                // 1. Immediate Operational Efficiency: increases strongly with AI, moderately with socialisation.
+                const efficiency = Math.round(Math.min(100, (ia * 0.65) + (social * 0.35)));
+
+                // 2. Deep Tacit Memory Erosion: increases with AI, but is strongly mitigated/buffered if Socialisation/Cross-training is high.
+                const erosion = Math.round(ia * (1 - (social / 100)));
+
+                // 3. Organizational Antifragility (Long term survival capabilities):
+                // Highly dependent on Socialisation + low Erosion, and penalized by high external Turbulence (BANI) if socialisation is weak.
+                const antifragility = Math.round(Math.max(5, Math.min(100, (social * 0.8) + ((100 - erosion) * 0.4) - (bani * 0.3))));
+
+                // Update metrics values
+                document.getElementById('score-efficiency').innerText = efficiency + '%';
+                document.getElementById('score-erosion').innerText = erosion + '%';
+                document.getElementById('score-antifragility').innerText = antifragility + '%';
+
+                // Update visual bars
+                document.getElementById('bar-efficiency').style.width = efficiency + '%';
+                document.getElementById('bar-erosion').style.width = erosion + '%';
+                document.getElementById('bar-antifragility').style.width = antifragility + '%';
+
+                // Update colors on risk levels
+                const barErosion = document.getElementById('bar-erosion');
+                if (erosion > 65) {
+                    barErosion.className = "bg-red-600 h-full transition-all duration-300 rounded-full";
+                } else if (erosion > 35) {
+                    barErosion.className = "bg-amber-500 h-full transition-all duration-300 rounded-full";
+                } else {
+                    barErosion.className = "bg-emerald-600 h-full transition-all duration-300 rounded-full";
+                }
+
+                const barAntifragility = document.getElementById('bar-antifragility');
+                if (antifragility > 65) {
+                    barAntifragility.className = "bg-emerald-600 h-full transition-all duration-300 rounded-full";
+                } else if (antifragility > 35) {
+                    barAntifragility.className = "bg-amber-500 h-full transition-all duration-300 rounded-full";
+                } else {
+                    barAntifragility.className = "bg-red-600 h-full transition-all duration-300 rounded-full";
+                }
+
+                // Dynamic Advisory diagnostic board logic
+                const diagPanel = document.getElementById('diagnostic-panel-area');
+                const diagIcon = document.getElementById('diagnostic-icon');
+                const diagTitle = document.getElementById('diagnostic-title');
+                const diagDesc = document.getElementById('diagnostic-desc');
+
+                if (erosion > 60 && antifragility < 40) {
+                    // Scenario A: Illusion of competence / fragile tech dependence
+                    diagPanel.className = "mt-8 p-5 rounded-xl border border-red-200 bg-red-50/50 flex items-start space-x-3";
+                    diagIcon.innerText = "🚨";
+                    diagTitle.className = "font-bold text-xs uppercase tracking-wider text-red-900";
+                    diagTitle.innerText = "Diagnostic Board : Alerte Fausse Sécurité";
+                    diagDesc.className = "text-xs text-red-800 mt-1 leading-relaxed";
+                    diagDesc.innerText = "L'organisation sur-optimise son efficience immédiate par l'IA mais anesthésie sa mémoire tacite profonde. Au moindre imprévu non programmé ou panne système, la rupture sera brutale et le coût d'incurie sera de fait maximisé (Brittleness totale).";
+                } else if (social > 60 && ia > 30 && antifragility > 60) {
+                    // Scenario B: Perfect resilient hybrid integration
+                    diagPanel.className = "mt-8 p-5 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-start space-x-3";
+                    diagIcon.innerText = "🛡️";
+                    diagTitle.className = "font-bold text-xs uppercase tracking-wider text-emerald-900";
+                    diagTitle.innerText = "Diagnostic Board : Organisation Apprenante Antifragile";
+                    diagDesc.className = "text-xs text-emerald-800 mt-1 leading-relaxed";
+                    diagDesc.innerText = "Équilibre remarquable de l'organisation. L'outil technologique (Operator 5.0) sert d'échafaudage cognitif tandis que la transmission physique directe (compagnonnage, cross-training) reste pleinement sanctuarisée.";
+                } else if (ia < 30 && social < 30) {
+                    // Scenario C: Traditional paralysis
+                    diagPanel.className = "mt-8 p-5 rounded-xl border border-stone-200 bg-stone-50 flex items-start space-x-3";
+                    diagIcon.innerText = "🏚️";
+                    diagTitle.className = "font-bold text-xs uppercase tracking-wider text-stone-900";
+                    diagTitle.innerText = "Diagnostic Board : Vulnérabilité Structurelle";
+                    diagDesc.className = "text-xs text-stone-600 mt-1 leading-relaxed";
+                    diagDesc.innerText = "Aucun levier activé. L'entreprise subit l'érosion démographique sans aucun support de formation ni d'aide digitale. La perte de l'expert unique signifierait la rupture immédiate de votre chaîne de valeur.";
+                } else {
+                    // Default safe robust middleground
+                    diagPanel.className = "mt-8 p-5 rounded-xl border border-amber-200 bg-amber-50/40 flex items-start space-x-3";
+                    diagIcon.innerText = "⚖️";
+                    diagTitle.className = "font-bold text-xs uppercase tracking-wider text-amber-950";
+                    diagTitle.innerText = "Diagnostic Board : Robustesse en Transition";
+                    diagDesc.className = "text-xs text-amber-900 mt-1 leading-relaxed";
+                    diagDesc.innerText = "L'organisation se montre vigilante. La dynamique de polyvalence est amorcée mais reste précaire. Pour stabiliser l'apprentissage organisationnel à long terme, veillez à ne pas dégrader le temps alloué à la socialisation.";
+                }
+            }
+
+            // Listeners
+            simIa.addEventListener('input', calculateEquilibrium);
+            simSocial.addEventListener('input', calculateEquilibrium);
+            simBani.addEventListener('input', calculateEquilibrium);
+
+            // Trigger initial calculation
+            calculateEquilibrium();
+
+        });
+    </script>
+</body>
+</html>
