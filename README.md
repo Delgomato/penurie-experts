@@ -39,7 +39,7 @@ Ce travail est porté par quatre profils cadres complémentaires unissant leurs 
 * **Thomas Godel (Socomec Group)** : Management Stratégique, Compétitivité & Rentabilité | [LinkedIn](https://www.linkedin.com/in/thomas-godel/?locale=fr)
 
 ### 🔬 Sous la Direction Scientifique de :
-* **Pr. Jean-Philippe Bootz** : Professeur des Universités, Spécialiste mondial du *Knowledge Management* (KM), Directeur du [Laboratoire HuManiS (UR 7306)](https://www.em-strasbourg.com/fr/recherche/laboratoires-de-recherche/laboratoire-humanis) et Responsable de la Chaire « Management des Connaissances et Prospective ».
+* **Pr. Jean-Philippe Bootz** : Professeur des Universités, Spécialiste mondial du *Knowledge Management* (KM), Directeur du [Laboratoire HuManiS (UR 7306)](https://www.em-strasbourg.com/fr/recherche/laboratoires-de-recherche/laboratoire-humanis) et Responsable de la Chaire « Management des Connaissances et Prospective » | [LinkedIn](https://www.linkedin.com/in/jean-philippe-bootz-0152b883/)
 
 ---
 
