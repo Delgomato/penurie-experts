@@ -33,7 +33,14 @@
             max-width: 600px;
             margin-left: auto;
             margin-right: auto;
-            height: 350px;
+            height: 260px;
+        }
+
+        @media (min-width: 480px) {
+            .chart-container { height: 300px; }
+        }
+        @media (min-width: 768px) {
+            .chart-container { height: 350px; }
         }
 
         .tab-active {
@@ -57,6 +64,10 @@
             from { opacity: 0; transform: translateY(8px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        /* Masquage discret des barres de défilement pour les carrousels tactiles mobile */
+        .scrollbar-none::-webkit-scrollbar { display: none; }
+        .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
 <body class="min-h-screen">
@@ -72,7 +83,12 @@
                         </span>
                     </a>
                 </div>
-                <div class="hidden md:flex space-x-6 text-xs font-semibold tracking-wider uppercase">
+                <!-- Menu Desktop avec Sommaire mis en valeur redirigeant en haut de page -->
+                <div class="hidden md:flex items-center space-x-6 text-xs font-semibold tracking-wider uppercase">
+                    <a href="#" class="flex items-center bg-stone-100/80 px-3 py-1.5 rounded-full border border-stone-200/50 text-[#7c2d12] font-bold tracking-widest text-[10px] gap-1.5 mr-2 shadow-sm select-none hover:bg-stone-200 transition">
+                        <span>📋</span> SOMMAIRE
+                    </a>
+                    <a href="#co-auteurs" class="text-stone-600 hover:text-orange-800 transition">Co-auteurs</a>
                     <a href="#direction" class="text-stone-600 hover:text-orange-800 transition">Direction</a>
                     <a href="#contexte" class="text-stone-600 hover:text-orange-800 transition">Cadre BANI</a>
                     <a href="#decodeur" class="text-stone-600 hover:text-orange-800 transition">Décodeur</a>
@@ -80,33 +96,54 @@
                     <a href="#methode" class="text-stone-600 hover:text-orange-800 transition">Phase Qualitative</a>
                     <a href="#analyseur" class="bg-orange-800 text-white px-3 py-1.5 rounded-lg hover:bg-amber-700 transition">Simulateur d'Équilibre</a>
                 </div>
+                <!-- Bouton Hamburger Mobile -->
+                <div class="flex md:hidden">
+                    <button id="mobile-menu-btn" type="button" class="text-stone-600 hover:text-orange-800 focus:outline-none p-2" aria-label="Ouvrir le menu">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path id="menu-icon-path" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
             </div>
+        </div>
+        <!-- Menu Dropdown Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-stone-100 bg-white px-4 py-4 space-y-3 text-xs font-semibold tracking-wider uppercase shadow-inner flex flex-col">
+            <a href="#" class="text-[10px] font-extrabold text-[#7c2d12] tracking-widest border-b border-stone-100 pb-2 mb-1 block flex items-center gap-1.5 hover:opacity-80 transition">
+                <span>📋</span> SOMMAIRE DU MÉMOIRE
+            </a>
+            <a href="#co-auteurs" class="text-stone-600 hover:text-orange-800 transition py-1 block">Co-auteurs</a>
+            <a href="#direction" class="text-stone-600 hover:text-orange-800 transition py-1 block">Direction</a>
+            <a href="#contexte" class="text-stone-600 hover:text-orange-800 transition py-1 block">Cadre BANI</a>
+            <a href="#decodeur" class="text-stone-600 hover:text-orange-800 transition py-1 block">Décodeur</a>
+            <a href="#litterature" class="text-stone-600 hover:text-orange-800 transition py-1 block">Revue Littéraire</a>
+            <a href="#methode" class="text-stone-600 hover:text-orange-800 transition py-1 block">Phase Qualitative</a>
+            <a href="#analyseur" class="bg-orange-800 text-white text-center px-3 py-2.5 rounded-lg hover:bg-amber-700 transition mt-2 block">Simulateur d'Équilibre</a>
         </div>
     </nav>
 
     <!-- Header -->
-    <header class="relative py-16 px-4 text-center overflow-hidden bg-gradient-to-b from-amber-50/40 via-stone-100/30 to-transparent">
+    <header class="relative py-12 md:py-16 px-4 text-center overflow-hidden bg-gradient-to-b from-amber-50/40 via-stone-100/30 to-transparent">
         <div class="max-w-4xl mx-auto text-center mb-10 relative z-10">
-            <div class="flex flex-wrap justify-center items-center gap-3 mb-6">
+            <div class="flex flex-wrap justify-center items-center gap-2 md:gap-3 mb-6">
                 <a href="https://www.em-strasbourg.com/fr" target="_blank" class="inline-block px-3 py-1 text-[10px] font-bold tracking-wider text-amber-900 uppercase bg-amber-100 hover:bg-amber-200 transition rounded-full">
                     EM STRASBOURG BUSINESS SCHOOL
                 </a>
-                <span class="text-stone-400">•</span>
+                <span class="text-stone-400 hidden sm:inline">•</span>
                 <span class="inline-block px-3 py-1 text-[10px] font-bold tracking-wider text-stone-700 uppercase bg-stone-200 rounded-full">
                     Promotion M2 MAE Cadre 2025-2026
                 </span>
             </div>
             
-            <h1 class="text-4xl md:text-5xl text-stone-900 mb-6 leading-tight font-black">
+            <h1 class="text-3xl sm:text-4xl md:text-5xl text-stone-900 mb-6 leading-tight font-black">
                 L'attrition de l'expertise en environnement BANI
             </h1>
-            <p class="text-base md:text-lg text-stone-600 max-w-3xl mx-auto font-light leading-relaxed">
+            <p class="text-sm md:text-lg text-stone-600 max-w-3xl mx-auto font-light leading-relaxed">
                 Appréhension managériale, reconfiguration des routines organisationnelles et leviers de robustesse structurelle face à la déperdition des savoirs tacites critiques.
             </p>
         </div>
         
         <!-- LinkedIn Clickable Bios (Collective of Researchers) -->
-        <div class="bg-gradient-to-br from-stone-50/90 to-white/95 border-2 border-amber-950/10 p-5 md:py-5 md:px-6 rounded-[2rem] max-w-6xl mx-auto shadow-md mb-8 hover:border-amber-900/20 transition-all duration-300 relative z-10">
+        <div id="co-auteurs" class="scroll-mt-20 bg-gradient-to-br from-stone-50/90 to-white/95 border-2 border-amber-950/10 p-5 md:py-5 md:px-6 rounded-[2rem] max-w-6xl mx-auto shadow-md mb-8 hover:border-amber-900/20 transition-all duration-300 relative z-10">
             <span class="text-[10px] font-extrabold tracking-widest text-amber-800 uppercase block mb-0.5">PORTÉ PAR LE COLLECTIF DE RECHERCHE</span>
             <h2 class="text-2xl font-black text-stone-950 mb-1">Les Co-auteurs du Mémoire</h2>
             <p class="text-xs text-stone-500 max-w-2xl mx-auto mb-4 font-light">
@@ -146,7 +183,7 @@
         </div>
 
         <!-- Directeur de Recherche & Laboratoire Section -->
-        <div id="direction" class="max-w-5xl mx-auto mb-12 bg-[#f8f5f0] border border-[#e9e3db] p-8 rounded-[2rem] transition-all duration-300 relative z-10 scroll-mt-20">
+        <div id="direction" class="max-w-5xl mx-auto mb-12 bg-[#f8f5f0] border border-[#e9e3db] p-6 md:p-8 rounded-[2rem] transition-all duration-300 relative z-10 scroll-mt-20">
             <div class="flex flex-col md:flex-row items-center justify-between gap-6">
                 <div class="text-left space-y-3 flex-1">
                     <span class="text-[10px] font-extrabold tracking-widest text-[#7c2d12] uppercase block">DIRECTION SCIENTIFIQUE DU MÉMOIRE</span>
@@ -160,7 +197,7 @@
                         Professeur des Universités, Spécialiste mondial du <strong class="text-stone-800 font-semibold">Knowledge Management (KM)</strong> et des communautés de pratique. Directeur du Laboratoire de recherche HuManiS (UR 7306) et Responsable de la Chaire « Management des Connaissances et Prospective ».
                     </p>
                 </div>
-                <div class="md:border-l md:border-[#e9e3db] md:pl-8 text-center md:text-right flex-shrink-0 md:w-80">
+                <div class="w-full md:w-auto md:border-l md:border-[#e9e3db] md:pl-8 text-center md:text-right flex-shrink-0 md:w-80">
                     <span class="text-[10px] font-extrabold tracking-widest text-[#8c857b] uppercase block mb-1">UNITÉ DE RECHERCHE RATTACHÉE</span>
                     <div class="group block">
                         <span class="text-sm font-bold text-[#5c1d06] block">Laboratoire Humanis</span>
@@ -179,10 +216,10 @@
         <!-- SECTION 1: CONTEXTE BANI -->
         <section id="contexte" class="mb-24 scroll-mt-20">
             <div class="mb-12">
-                <h2 class="text-3xl font-bold mb-4 text-stone-900 border-b pb-4 border-stone-200">I. Changement de Paradigme : De VUCA à BANI</h2>
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-stone-900 border-b pb-4 border-stone-200">I. Changement de Paradigme : De VUCA à BANI</h2>
                 
                 <!-- Expanded Executive Preamble for VUCA/BANI -->
-                <div class="mb-10 p-6 md:p-8 bg-amber-50/40 border border-amber-950/5 rounded-3xl">
+                <div class="mb-10 p-5 md:p-8 bg-amber-50/40 border border-amber-950/5 rounded-3xl">
                     <span class="text-[10px] font-extrabold tracking-widest text-amber-800 uppercase block mb-2">PRÉAMBULE DÉCISIONNEL</span>
                     <h3 class="text-xl md:text-2xl font-bold text-stone-900 mb-4">Comprendre les perturbations : La transition critique de VUCA à BANI</h3>
                     <p class="text-sm text-stone-600 leading-relaxed mb-6">
@@ -206,39 +243,39 @@
                             <p class="text-xs text-stone-600 leading-relaxed">
                                 Face à la <strong>Fragilité (Brittleness)</strong> de vos structures, la planification s'effondre. Un départ à la retraite ou une démission d'un expert unique bloque instantanément des lignes de valeur entières. Face à l'<strong>Anxiété</strong> et l'<strong>Incompréhensibilité</strong> du réel, accumuler des données n'évite plus la paralysie : seule la flexibilité des routines opérationnelles de vos équipes et la redondance des compétences permettent de surmonter le choc.
                             </p>
-                            <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-100/50 px-2.5 py-1 rounded-full">Approche Nécessaire : Antifragilité &amp; Redondance Cognitive</span>
+                            <span class="inline-block text-[10px] font-bold text-amber-800 bg-amber-100/50 px-2.5 py-1 rounded-full">Approche Necessary : Antifragilité &amp; Redondance Cognitive</span>
                         </div>
                     </div>
                 </div>
 
-                <p class="text-stone-600 max-w-3xl leading-relaxed">
+                <p class="text-stone-600 max-w-3xl leading-relaxed text-sm md:text-base">
                     Le concept de monde BANI (Cascio, 2020) modélise la transition d'un monde complexe mais décryptable (VUCA) à un cadre de rupture marqué par la friabilité systémique (*Brittleness*). La perte accidentelle ou démographique d'un expert unique constitue la manifestation la plus critique de cette friabilité.
                 </p>
             </div>
             
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                <div class="glass-card p-8 rounded-3xl">
-                    <h3 class="text-xl font-bold mb-6 text-orange-900">VUCA vs BANI : Évaluation du Risque</h3>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <div class="glass-card p-4 md:p-8 rounded-3xl">
+                    <h3 class="text-xl font-bold mb-6 text-orange-900 text-center lg:text-left">VUCA vs BANI : Évaluation du Risque</h3>
                     <div class="chart-container">
                         <canvas id="banyChart"></canvas>
                     </div>
                 </div>
-                <div class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
                     <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
                         <h4 class="font-bold text-stone-800 mb-1">B - Brittle (Fragile)</h4>
-                        <p class="text-sm text-stone-500">L'organisation performe en apparence, mais la dépendance à un seul expert crée un risque d'interruption immédiate en cas de départ abrupt.</p>
+                        <p class="text-xs sm:text-sm text-stone-500">L'organisation performe en apparence, mais la dépendance à un seul expert crée un risque d'interruption immédiate en cas de départ abrupt.</p>
                     </div>
                     <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
                         <h4 class="font-bold text-stone-800 mb-1">A - Anxious (Anxieux)</h4>
-                        <p class="text-sm text-stone-500">La peur de l'erreur paralyse la ligne décisionnelle opérationnelle intermédiaire qui ne dispose pas de la mémoire tacite nécessaire pour improviser.</p>
+                        <p class="text-xs sm:text-sm text-stone-500">La peur de l'erreur paralyse la ligne décisionnelle opérationnelle intermédiaire qui ne dispose pas de la mémoire tacite nécessaire pour improviser.</p>
                     </div>
                     <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
                         <h4 class="font-bold text-stone-800 mb-1">N - Non-linear (Non-linéaire)</h4>
-                        <p class="text-sm text-stone-500">Une cause minime (le départ d'un unique technicien ou soignant) produit une conséquence stratégique catastrophique et disproportionnée.</p>
+                        <p class="text-xs sm:text-sm text-stone-500">Une cause minime (le départ d'un unique technicien ou soignant) produit une conséquence stratégique catastrophique et disproportionnée.</p>
                     </div>
                     <div class="p-5 bg-white rounded-2xl border border-stone-100 shadow-sm border-l-4 border-amber-600">
                         <h4 class="font-bold text-stone-800 mb-1">I - Incomprehensible (Incompréhensible)</h4>
-                        <p class="text-sm text-stone-500">Le flot de données et de procédures désorganise l'action de terrain. L'expertise humaine tacite reste le seul interprète valide du chaos.</p>
+                        <p class="text-xs sm:text-sm text-stone-500">Le flot de données et de procédures désorganise l'action de terrain. L'expertise humaine tacite reste le seul interprète valide du chaos.</p>
                     </div>
                 </div>
             </div>
@@ -246,10 +283,10 @@
 
         <!-- SECTION 2: LE DECODEUR DES DECIDEURS (Vulgarization & HR lexicon) -->
         <section id="decodeur" class="mb-24 scroll-mt-20">
-            <div class="bg-amber-950/[0.02] border border-stone-200/50 rounded-[2.5rem] p-8 md:p-12">
+            <div class="bg-amber-950/[0.02] border border-stone-200/50 rounded-[2.5rem] p-5 md:p-12">
                 <div class="max-w-3xl mx-auto text-center mb-10">
                     <span class="text-xs font-bold uppercase tracking-widest text-amber-900">Champ Lexical &amp; Repères Métier</span>
-                    <h2 class="text-3xl font-bold mt-2 mb-4">II. Le Décodeur des Décideurs : Comprendre l'Essentiel</h2>
+                    <h2 class="text-2xl md:text-3xl font-bold mt-2 mb-4">II. Le Décodeur des Décideurs : Comprendre l'Essentiel</h2>
                     <p class="text-stone-600 text-sm md:text-base max-w-2xl mx-auto">
                         Pour piloter efficacement votre capital humain sans vous perdre dans la théorie académique pure, voici les 4 notions clés indispensables à la continuité stratégique de votre organisation.
                     </p>
@@ -327,37 +364,38 @@
             </div>
         </section>
 
-        <!-- SECTION 3: REVUE DE LITTERATURE DYNAMIQUE -->
+        <!-- SECTION 3: REVUE DE LITTERULTURE DYNAMIQUE -->
         <section id="litterature" class="mb-24 scroll-mt-20">
             <div class="mb-12 text-center">
-                <h2 class="text-3xl font-bold mb-4 text-stone-900">III. Socle Académique & Revue de Littérature (2020-2026)</h2>
-                <p class="text-stone-500 max-w-2xl mx-auto font-light">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-stone-900">III. Socle Académique & Revue de Littérature (2020-2026)</h2>
+                <p class="text-stone-500 max-w-2xl mx-auto font-light text-sm md:text-base">
                     Synthèse structurée des modèles théoriques mobilisés pour articuler la dynamique des routines organisationnelles et les transferts de savoirs.
                 </p>
             </div>
 
-            <div class="flex flex-wrap justify-center mb-8 gap-2 border-b border-stone-200">
-                <button onclick="showTab('tab1')" id="btn-tab1" class="px-5 py-3 text-sm font-semibold transition tab-active">Fragilité & Risque</button>
-                <button onclick="showTab('tab2')" id="btn-tab2" class="px-5 py-3 text-sm font-semibold transition text-stone-400">Savoir Tacite (SECI)</button>
-                <button onclick="showTab('tab3')" id="btn-tab3" class="px-5 py-3 text-sm font-semibold transition text-stone-400">Routines (Feldman)</button>
-                <button onclick="showTab('tab4')" id="btn-tab4" class="px-5 py-3 text-sm font-semibold transition text-stone-400">Robustesse & Antifragilité</button>
+            <!-- Boutons de filtre en scroll horizontal sur mobile -->
+            <div class="flex overflow-x-auto lg:flex-wrap lg:justify-center mb-8 gap-2 border-b border-stone-200 pb-2 scrollbar-none whitespace-nowrap">
+                <button onclick="showTab('tab1')" id="btn-tab1" class="px-5 py-3 text-sm font-semibold transition tab-active inline-block">Fragilité & Risque</button>
+                <button onclick="showTab('tab2')" id="btn-tab2" class="px-5 py-3 text-sm font-semibold transition text-stone-400 inline-block">Savoir Tacite (SECI)</button>
+                <button onclick="showTab('tab3')" id="btn-tab3" class="px-5 py-3 text-sm font-semibold transition text-stone-400 inline-block">Routines (Feldman)</button>
+                <button onclick="showTab('tab4')" id="btn-tab4" class="px-5 py-3 text-sm font-semibold transition text-stone-400 inline-block">Robustesse & Antifragilité</button>
             </div>
 
             <div id="content-tab1" class="fade-in space-y-6">
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                     <div class="lg:col-span-2 space-y-6">
                         <h3 class="text-2xl font-bold text-orange-950">Vulnérabilité Cognitive & Coûts Cachés</h3>
-                        <p class="text-stone-600 leading-relaxed">
+                        <p class="text-stone-600 leading-relaxed text-sm md:text-base">
                             Les travaux de <strong>Massingham (2020, 2021)</strong> démontrent que le risque de perte de connaissances (*Knowledge Loss Risk*) engendre des fossés opérationnels drastiques. Cette perte est mesurée par la théorie socio-économique de <strong>Savall & Zardet (2024)</strong> sous la forme de coûts cachés (absentéisme de surcharge, micro-arrêts de production, temps de régulation rallongés et perte d'opportunités).
                         </p>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div class="p-4 bg-stone-100 rounded-xl border border-stone-200/50">
                                 <span class="text-xs uppercase tracking-widest text-amber-800 font-bold">Massingham (2020)</span>
-                                <p class="text-sm mt-1 text-stone-600">Le départ d'experts s'accompagne d'une atrophie de la capacité d'apprentissage globale de l'entreprise.</p>
+                                <p class="text-xs sm:text-sm mt-1 text-stone-600">Le départ d'experts s'accompagne d'une atrophie de la capacité d'apprentissage globale de l'entreprise.</p>
                             </div>
                             <div class="p-4 bg-stone-100 rounded-xl border border-stone-200/50">
                                 <span class="text-xs uppercase tracking-widest text-amber-800 font-bold">Savall (2024)</span>
-                                <p class="text-sm mt-1 text-stone-600">Les départs d'experts provoquent une incompétence résiduelle coûteuse et une surcharge des équipes.</p>
+                                <p class="text-xs sm:text-sm mt-1 text-stone-600">Les départs d'experts provoquent une incompétence résiduelle coûteuse et une surcharge des équipes.</p>
                             </div>
                         </div>
                     </div>
@@ -370,10 +408,10 @@
             </div>
 
             <div id="content-tab2" class="hidden fade-in">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                     <div class="space-y-4">
                         <h3 class="text-2xl font-bold text-orange-950">Le Paradoxe de la Socialisation de Nonaka</h3>
-                        <p class="text-stone-600 leading-relaxed">
+                        <p class="text-stone-600 leading-relaxed text-sm md:text-base">
                             Michael Polanyi a posé la règle empirique : <em>"Nous savons plus que ce que nous pouvons dire"</em>. Le modèle SECI de <strong>Nonaka & Hirose (2020)</strong> rappelle que la création de valeur réside dans la conversion active du savoir tacite en savoir explicite.
                         </p>
                         <p class="text-sm text-stone-500 italic border-l-2 border-stone-300 pl-4">
@@ -387,22 +425,22 @@
             </div>
 
             <div id="content-tab3" class="hidden fade-in">
-                <div class="bg-white p-8 rounded-3xl border border-stone-100 shadow-sm">
-                    <h3 class="text-2xl font-bold text-orange-950 mb-6 text-center">Dualité des Routines : Ostensif vs Performatif</h3>
-                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+                <div class="bg-white p-6 md:p-8 rounded-3xl border border-stone-100 shadow-sm">
+                    <h3 class="text-xl md:text-2xl font-bold text-orange-950 mb-6 text-center">Dualité des Routines : Ostensif vs Performatif</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
                         <div class="p-6 border border-stone-200 rounded-2xl bg-stone-50/50">
                             <h4 class="font-bold text-stone-800 mb-2 text-xs uppercase tracking-widest text-amber-800">1. L'Aspect Ostensif</h4>
-                            <p class="text-sm text-stone-500 mb-3 italic">La règle sur le papier</p>
-                            <p class="text-sm text-stone-600">Procédures fixes, manuels de qualité, codes et architectures d'IA. Rigide et incapable de s'auto-corriger en dehors de son algorithme initial.</p>
+                            <p class="text-sm text-stone-400 mb-3 italic">La règle sur le papier</p>
+                            <p class="text-xs sm:text-sm text-stone-600">Procédures fixes, manuels de qualité, codes et architectures d'IA. Rigide et incapable de s'auto-corriger en dehors de son algorithme initial.</p>
                         </div>
                         <div class="flex flex-col items-center justify-center p-4">
-                            <span class="text-2xl font-bold text-amber-700">➔ Reconfiguration ➔</span>
+                            <span class="text-xl md:text-2xl font-bold text-amber-700 transform rotate-90 lg:rotate-0">➔ Reconfiguration ➔</span>
                             <span class="text-xs text-stone-400 mt-2 text-center">Capacités Dynamiques (Teece, 2020)</span>
                         </div>
                         <div class="p-6 border border-amber-900/10 rounded-2xl bg-amber-50/10">
                             <h4 class="font-bold text-amber-950 mb-2 text-xs uppercase tracking-widest text-amber-800">2. L'Aspect Performatif</h4>
                             <p class="text-sm text-amber-800 mb-3 italic">La pratique vivante de l'expert</p>
-                            <p class="text-sm text-stone-600">Ajustements quotidiens, contournements productifs, improvisation face à l'imprévu BANI. C'est cette dimension agile qui disparaît lors du départ d'un expert.</p>
+                            <p class="text-xs sm:text-sm text-stone-600">Ajustements quotidiens, contournements productifs, improvisation face à l'imprévu BANI. C'est cette dimension agile qui disparaît lors du départ d'un expert.</p>
                         </div>
                     </div>
                 </div>
@@ -410,18 +448,18 @@
 
             <div id="content-tab4" class="hidden fade-in">
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <div class="p-8 bg-stone-900 text-stone-100 rounded-3xl">
+                    <div class="p-6 md:p-8 bg-stone-900 text-stone-100 rounded-3xl">
                         <h3 class="text-xl font-bold mb-4 text-amber-400">Le Levier de la Capacitation (Operator 5.0)</h3>
-                        <p class="text-sm leading-relaxed opacity-90 mb-6 text-stone-300">
+                        <p class="text-xs sm:text-sm leading-relaxed opacity-90 mb-6 text-stone-300">
                             Le concept d'<strong>Operator 5.0 (Romero et al., 2020)</strong> ne cherche pas à remplacer l'humain mais à le capaciter via des béquilles cognitives (IA, interfaces guidées). Le défi est d'utiliser ces outils comme un <em>échafaudage</em> temporaire d'apprentissage plutôt que comme une prothèse intellectuelle anesthésiante.
                         </p>
                         <div class="h-px bg-stone-800 w-full mb-6"></div>
                         <h3 class="text-xl font-bold mb-4 text-amber-400">Le Cross-Training Stratégique</h3>
-                        <p class="text-sm leading-relaxed opacity-90 text-stone-300">
+                        <p class="text-xs sm:text-sm leading-relaxed opacity-90 text-stone-300">
                             Pour contrer la friabilité, l'organisation déploie de la polyvalence cognitive planifiée. Elle accepte une légère baisse d'efficience immédiate pour acquérir une redondance fonctionnelle essentielle.
                         </p>
                     </div>
-                    <div class="p-8 border border-stone-200 rounded-3xl bg-white">
+                    <div class="p-6 md:p-8 border border-stone-200 rounded-3xl bg-white">
                         <h3 class="text-xl font-bold mb-6 text-stone-800">Le Continuum de Survie de Nassim Taleb</h3>
                         <div class="space-y-4">
                             <div class="p-4 bg-stone-50 rounded-xl border border-stone-150">
@@ -429,7 +467,7 @@
                                 <p class="text-xs text-stone-500 mt-1">S'effondre de manière non linéaire au départ d'un seul expert critique.</p>
                             </div>
                             <div class="p-4 bg-stone-50 rounded-xl border border-stone-150">
-                                <span class="font-bold text-amber-700 text-sm">Le Robuste :</span> <!-- Fixed Typo -->
+                                <span class="font-bold text-amber-700 text-sm">Le Robuste :</span>
                                 <p class="text-xs text-stone-500 mt-1">Résiste temporairement au choc des départs en imposant des règles rigides.</p>
                             </div>
                             <div class="p-4 bg-amber-50 rounded-xl border border-amber-200/40">
@@ -445,20 +483,20 @@
         <!-- SECTION 4: METHODOLOGIE DE LA PHASE QUALITATIVE -->
         <section id="methode" class="mb-24 scroll-mt-20">
             <div class="mb-12">
-                <h2 class="text-3xl font-bold mb-4 text-stone-900 border-b pb-4 border-stone-200">IV. Méthodologie : Guide d'Entretien Semi-Directif Interactif</h2>
-                <p class="text-stone-600 max-w-3xl leading-relaxed">
+                <h2 class="text-2xl md:text-3xl font-bold mb-4 text-stone-900 border-b pb-4 border-stone-200">IV. Méthodologie : Guide d'Entretien Semi-Directif Interactif</h2>
+                <p class="text-stone-600 max-w-3xl leading-relaxed text-sm md:text-base">
                     Afin d'explorer la transmission des savoirs tacites et le risque de fragilisation sur nos 4 terrains d'études (<em>Industrie lourde, Médico-social, Secteur public, Secteur privé commercial</em>), nous avons déployé un guide d'entretien qualitatif structuré en 5 étapes.
                 </p>
             </div>
 
-            <!-- Interactive Interview Steps Navigator -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Interactivité des phases d'entretien reconfigurée pour mobile tactile -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
                 
-                <!-- Steps selection menu -->
-                <div class="lg:col-span-4 space-y-2">
-                    <p class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4 px-2">Phases de l'entretien</p>
+                <!-- Menu sélecteur de phases : Défilant horizontal sur mobile, vertical empilé sur grand écran -->
+                <div class="lg:col-span-4 flex flex-row lg:flex-col overflow-x-auto lg:overflow-x-visible gap-3 pb-4 lg:pb-0 snap-x scrollbar-none">
+                    <p class="text-xs font-bold uppercase tracking-widest text-stone-400 mb-4 px-2 hidden lg:block w-full">Phases de l'entretien</p>
                     
-                    <button onclick="showPhase(1)" id="btn-phase1" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group active-phase-btn">
+                    <button onclick="showPhase(1)" id="btn-phase1" class="flex-shrink-0 min-w-[270px] sm:min-w-[320px] lg:min-w-0 snap-center w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group active-phase-btn">
                         <div class="flex items-center space-x-3">
                             <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">1</span>
                             <div>
@@ -466,10 +504,10 @@
                                 <span class="text-[10px] text-stone-500">Durée estimée : 10 min</span>
                             </div>
                         </div>
-                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold ml-2">→</span>
                     </button>
 
-                    <button onclick="showPhase(2)" id="btn-phase2" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                    <button onclick="showPhase(2)" id="btn-phase2" class="flex-shrink-0 min-w-[270px] sm:min-w-[320px] lg:min-w-0 snap-center w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
                         <div class="flex items-center space-x-3">
                             <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">2</span>
                             <div>
@@ -477,10 +515,10 @@
                                 <span class="text-[10px] text-stone-500">Durée estimée : 15 min</span>
                             </div>
                         </div>
-                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold ml-2">→</span>
                     </button>
 
-                    <button onclick="showPhase(3)" id="btn-phase3" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                    <button onclick="showPhase(3)" id="btn-phase3" class="flex-shrink-0 min-w-[270px] sm:min-w-[320px] lg:min-w-0 snap-center w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
                         <div class="flex items-center space-x-3">
                             <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">3</span>
                             <div>
@@ -488,10 +526,10 @@
                                 <span class="text-[10px] text-stone-500">Durée estimée : 15 min</span>
                             </div>
                         </div>
-                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold ml-2">→</span>
                     </button>
 
-                    <button onclick="showPhase(4)" id="btn-phase4" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                    <button onclick="showPhase(4)" id="btn-phase4" class="flex-shrink-0 min-w-[270px] sm:min-w-[320px] lg:min-w-0 snap-center w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
                         <div class="flex items-center space-x-3">
                             <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">4</span>
                             <div>
@@ -499,10 +537,10 @@
                                 <span class="text-[10px] text-stone-500">Durée estimée : 10 min</span>
                             </div>
                         </div>
-                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold ml-2">→</span>
                     </button>
 
-                    <button onclick="showPhase(5)" id="btn-phase5" class="w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
+                    <button onclick="showPhase(5)" id="btn-phase5" class="flex-shrink-0 min-w-[270px] sm:min-w-[320px] lg:min-w-0 snap-center w-full text-left p-4 rounded-xl border border-stone-200/55 bg-white shadow-sm hover:border-amber-600 transition flex items-center justify-between group">
                         <div class="flex items-center space-x-3">
                             <span class="w-8 h-8 rounded-full bg-stone-100 flex items-center justify-center font-bold text-stone-700 text-sm group-hover:bg-amber-100 group-hover:text-amber-900 transition">5</span>
                             <div>
@@ -510,12 +548,12 @@
                                 <span class="text-[10px] text-stone-500">Durée estimée : 5 min</span>
                             </div>
                         </div>
-                        <span class="text-stone-300 group-hover:text-amber-800 font-bold">→</span>
+                        <span class="text-stone-300 group-hover:text-amber-800 font-bold ml-2">→</span>
                     </button>
                 </div>
 
                 <!-- Phase Details Display -->
-                <div class="lg:col-span-8 bg-white border border-stone-200/60 p-8 rounded-3xl shadow-sm min-h-[480px] flex flex-col justify-between">
+                <div class="lg:col-span-8 bg-white border border-stone-200/60 p-5 md:p-8 rounded-3xl shadow-sm min-h-[440px] flex flex-col justify-between">
                     <div id="phase-content-area" class="fade-in space-y-6">
                         <!-- Content populated by Javascript dynamically -->
                     </div>
@@ -526,15 +564,53 @@
 
         <!-- SECTION 5: SIMULATEUR D'EQUILIBRE COGNITIF ORGANISATIONNEL -->
         <section id="analyseur" class="mb-24 scroll-mt-20">
-            <div class="bg-stone-100 p-8 md:p-12 rounded-[2.5rem] border border-stone-200">
-                <div class="max-w-3xl mx-auto text-center mb-12">
+            <div class="bg-stone-100 p-5 md:p-12 rounded-[2.5rem] border border-stone-200">
+                <div class="max-w-3xl mx-auto text-center mb-8">
                     <span class="text-xs font-bold uppercase tracking-widest text-amber-900">Dashboard de Simulation</span>
-                    <h2 class="text-3xl md:text-4xl font-bold mt-2 mb-4">V. Simulateur d'Équilibre Cognitif Organisationnel</h2>
+                    <h2 class="text-2xl md:text-4xl font-bold mt-2 mb-4">V. Simulateur d'Équilibre Cognitif Organisationnel</h2>
                     <p class="text-stone-600 text-sm md:text-base max-w-2xl mx-auto">
                         Pilotez l'arbitrage critique entre technologie, dynamique sociale et turbulence externe pour mesurer l'antifragilité réelle de votre organisation en monde BANI.
                     </p>
                 </div>
 
+                <!-- Clés de compréhension & d'utilisation intégrées -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-10 text-xs md:text-sm">
+                    <div class="bg-white/80 backdrop-blur-sm border border-stone-200/60 p-4 rounded-2xl shadow-sm flex flex-col">
+                        <h4 class="font-extrabold text-[#7c2d12] tracking-wider uppercase mb-1.5 flex items-center gap-1.5">
+                            <span>🎯</span> Le But
+                        </h4>
+                        <p class="text-stone-600 leading-relaxed font-light text-[11px] sm:text-xs">
+                            Objectiver l'impact de vos choix stratégiques sur le capital intellectuel. Le but est d'identifier le point de rupture où la technologie cesse d'être un levier d'aide pour devenir une prothèse causant l'amnésie des savoirs de terrain.
+                        </p>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm border border-stone-200/60 p-4 rounded-2xl shadow-sm flex flex-col">
+                        <h4 class="font-extrabold text-[#7c2d12] tracking-wider uppercase mb-1.5 flex items-center gap-1.5">
+                            <span>🛠️</span> Le Comment
+                        </h4>
+                        <p class="text-stone-600 leading-relaxed font-light text-[11px] sm:text-xs">
+                            Manipulez les curseurs ci-dessous. Augmentez la <strong class="font-bold text-stone-800">GenAI</strong> pour observer les gains d'efficience, puis ajustez la <strong class="font-bold text-stone-800">Socialisation</strong> pour rebâtir des ponts de transmission et contrer l'atrophie. Augmentez la <strong class="font-bold text-stone-800">Turbulence</strong> pour tester la tenue du système.
+                        </p>
+                    </div>
+                    <!-- Bloc Résultats avec mots mis en gras explicite -->
+                    <div class="bg-white/80 backdrop-blur-sm border border-stone-200/60 p-4 rounded-2xl shadow-sm flex flex-col">
+                        <h4 class="font-extrabold text-[#7c2d12] tracking-wider uppercase mb-1.5 flex items-center gap-1.5">
+                            <span>📊</span> Les Résultats
+                        </h4>
+                        <p class="text-stone-600 leading-relaxed font-light text-[11px] sm:text-xs">
+                            Trois indicateurs dynamiques s'actualisent. Surveillez la <strong class="font-bold text-stone-900">Mémoire Tacite Profonde</strong> (qui vire au rouge en cas de délitement) et visez un score d'<strong class="font-bold text-stone-900">Antifragilité</strong> élevé (>65%), gage de survie et d'apprentissage lors des crises.
+                        </p>
+                    </div>
+                    <div class="bg-white/80 backdrop-blur-sm border border-stone-200/60 p-4 rounded-2xl shadow-sm flex flex-col">
+                        <h4 class="font-extrabold text-[#7c2d12] tracking-wider uppercase mb-1.5 flex items-center gap-1.5">
+                            <span>💡</span> Le Pourquoi
+                        </h4>
+                        <p class="text-stone-600 leading-relaxed font-light text-[11px] sm:text-xs">
+                            Ce modèle mathématique croise les apports de Nonaka (conversion du savoir tacite-explicite) et de Savall (coûts cachés d'incurie liés aux micro-arrêts et surcharges). Il démontre qu'automatiser sans socialiser fragilise l'entreprise.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Simulateur Core UI -->
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
                     
                     <!-- Sliders panel -->
@@ -573,13 +649,13 @@
                     </div>
 
                     <!-- Metrics display panel -->
-                    <div class="lg:col-span-7 bg-white p-8 rounded-2xl border border-stone-200/60 shadow-sm flex flex-col justify-between">
+                    <div class="lg:col-span-7 bg-white p-6 md:p-8 rounded-2xl border border-stone-200/60 shadow-sm flex flex-col justify-between">
                         <div class="space-y-6">
                             <h3 class="font-bold text-stone-900 text-lg border-b pb-3 border-stone-150">Balance de l'Équilibre Organisationnel</h3>
                             
                             <!-- Metric 1 -->
                             <div class="space-y-1">
-                                <div class="flex justify-between text-xs font-bold">
+                                <div class="flex flex-col sm:flex-row sm:justify-between text-xs font-bold gap-0.5">
                                     <span class="text-stone-700">1. Efficience Opérationnelle Immédiate</span>
                                     <span id="score-efficiency" class="text-stone-900 font-mono">0%</span>
                                 </div>
@@ -591,7 +667,7 @@
 
                             <!-- Metric 2 -->
                             <div class="space-y-1">
-                                <div class="flex justify-between text-xs font-bold">
+                                <div class="flex flex-col sm:flex-row sm:justify-between text-xs font-bold gap-0.5">
                                     <span class="text-stone-700">2. Érosion de la Mémoire Tacite Profonde</span>
                                     <span id="score-erosion" class="text-stone-900 font-mono">0%</span>
                                 </div>
@@ -603,7 +679,7 @@
 
                             <!-- Metric 3 -->
                             <div class="space-y-1">
-                                <div class="flex justify-between text-xs font-bold">
+                                <div class="flex flex-col sm:flex-row sm:justify-between text-xs font-bold gap-0.5">
                                     <span class="text-stone-700">3. Antifragilité Organisationnelle (Résilience dynamique)</span>
                                     <span id="score-antifragility" class="text-stone-900 font-mono">0%</span>
                                 </div>
@@ -648,7 +724,7 @@
                 </p>
             </div>
             <div class="flex flex-col md:items-end space-y-4">
-                <div class="flex space-x-4 text-[9px] font-bold uppercase tracking-widest text-stone-500">
+                <div class="flex flex-wrap gap-x-4 gap-y-1 text-[9px] font-bold uppercase tracking-widest text-stone-500">
                     <a href="https://www.em-strasbourg.com/fr" target="_blank" class="hover:text-amber-500 transition">EM Strasbourg</a>
                     <span>•</span>
                     <a href="https://www.em-strasbourg.com/fr/recherche/laboratoires-de-recherche/laboratoire-humanis" target="_blank" class="hover:text-amber-500 transition">Humanis</a>
@@ -660,17 +736,43 @@
 
         <!-- Section Légale & Propriété Intellectuelle (Thomas Godel UI/UX) -->
         <div class="max-w-7xl mx-auto mt-8 pt-8 border-t border-stone-900 text-[10px] text-stone-600 flex flex-col md:flex-row justify-between items-center gap-4">
-            <p class="leading-relaxed">
+            <p class="leading-relaxed text-center md:text-left">
                 <span class="text-stone-400 font-semibold">Ingénierie & Propriété Intellectuelle :</span><br>
                 Cette application web a été pensée, conçue et développée techniquement par <span class="text-stone-400 font-semibold">Thomas Godel</span> dans le cadre de la valorisation numérique des travaux du mémoire.
             </p>
-            <p class="md:text-right max-w-md leading-relaxed italic">
+            <p class="text-center md:text-right max-w-md leading-relaxed italic">
                 Sauf mention contraire, les données et l'interface logicielle sont protégées au titre du droit d'auteur (Art. L. 111-1 du CPI). Toute reproduction ou utilisation commerciale sans autorisation écrite préalable est interdite. Les droits sur le contenu scientifique brut restent la propriété exclusive et collective des quatre co-auteurs du mémoire.
             </p>
         </div>
     </footer>
 
     <script>
+        // --- Navigation Hamburger Menu Logic ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconPath = document.getElementById('menu-icon-path');
+
+        if (mobileMenuBtn && mobileMenu) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    menuIconPath.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // Icône X
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Hamburger
+                }
+            });
+
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    menuIconPath.setAttribute('d', 'M4 6h16M4 12h16M4 18h16');
+                });
+            });
+        }
+
         // --- Navigation Tabs Logic ---
         function showTab(tabId) {
             const tabs = ['tab1', 'tab2', 'tab3', 'tab4'];
@@ -769,7 +871,6 @@
         };
 
         function showPhase(phaseNum) {
-            // Update active states on step buttons
             for (let i = 1; i <= 5; i++) {
                 const btn = document.getElementById(`btn-phase${i}`);
                 if (i === phaseNum) {
@@ -786,39 +887,38 @@
             const data = phasesData[phaseNum];
             const contentArea = document.getElementById('phase-content-area');
 
-            // Render details
             contentArea.innerHTML = `
                 <div class="space-y-4">
                     <span class="inline-block px-3 py-1 bg-orange-100 text-orange-950 font-bold tracking-widest uppercase text-[10px] rounded-md">${data.tag}</span>
-                    <h3 class="text-2xl font-bold text-stone-900">${data.title}</h3>
-                    <p class="text-sm text-stone-600 leading-relaxed"><strong class="text-stone-800 font-semibold">Objectif de la phase :</strong> ${data.goal}</p>
+                    <h3 class="text-xl md:text-2xl font-bold text-stone-900">${data.title}</h3>
+                    <p class="text-xs md:text-sm text-stone-600 leading-relaxed"><strong class="text-stone-800 font-semibold">Objectif de la phase :</strong> ${data.goal}</p>
                     
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-stone-50 rounded-2xl border border-stone-200/50">
                         <div>
                             <span class="text-[10px] font-bold text-amber-800 uppercase tracking-widest block">Ancrage Savall (ISEOR)</span>
-                            <p class="text-xs text-stone-500 mt-1">${data.savall}</p>
+                            <p class="text-[11px] text-stone-500 mt-1">${data.savall}</p>
                         </div>
                         <div>
                             <span class="text-[10px] font-bold text-amber-800 uppercase tracking-widest block">Modèle SECI (Nonaka)</span>
-                            <p class="text-xs text-stone-500 mt-1">${data.nonaka}</p>
+                            <p class="text-[11px] text-stone-500 mt-1">${data.nonaka}</p>
                         </div>
                     </div>
                     <div class="space-y-3 pt-2">
                         <span class="text-xs font-bold text-stone-800 block uppercase tracking-wider">💡 Questions majeures du guide :</span>
                         <ul class="space-y-2">
-                            ${data.questions.map(q => `<li class="text-xs text-stone-700 bg-white border border-stone-100 p-3 rounded-lg shadow-sm font-medium flex items-start"><span class="text-amber-600 mr-2">❓</span>${q}</li>`).join('')}
+                            ${data.questions.map(q => `<li class="text-[11px] sm:text-xs text-stone-700 bg-white border border-stone-100 p-3 rounded-lg shadow-sm font-medium flex items-start"><span class="text-amber-600 mr-2">❓</span>${q}</li>`).join('')}
                         </ul>
                     </div>
                     <div class="space-y-3 pt-2">
                         <span class="text-xs font-bold text-stone-800 block uppercase tracking-wider">➔ Relances stratégiques de l'enquêteur :</span>
-                        <ul class="space-y-1.5 pl-4 list-disc text-xs text-stone-500">
+                        <ul class="space-y-1.5 pl-4 list-disc text-[11px] sm:text-xs text-stone-500">
                             ${data.probes.map(p => `<li>${p}</li>`).join('')}
                         </ul>
                     </div>
                 </div>
                 <div class="pt-4 mt-6 border-t border-stone-150">
                     <span class="text-[10px] font-bold text-stone-400 uppercase tracking-widest block mb-1">Verbatim type attendu sur le terrain :</span>
-                    <p class="text-xs italic text-orange-950 bg-orange-50/40 p-3 rounded-xl border border-orange-100/30">${data.verbatims}</p>
+                    <p class="text-[11px] sm:text-xs italic text-orange-950 bg-orange-50/40 p-3 rounded-xl border border-orange-100/30">${data.verbatims}</p>
                 </div>
             `;
         }
@@ -826,7 +926,6 @@
         // --- Chart Configuration ---
         document.addEventListener('DOMContentLoaded', () => {
             
-            // Render first phase initially
             showPhase(1);
 
             // 1. Radar Chart VUCA vs BANI
@@ -907,33 +1006,22 @@
                 const social = parseInt(simSocial.value);
                 const bani = parseInt(simBani.value);
 
-                // Update text display on range outputs
                 document.getElementById('label-val-ia').innerText = ia + '%';
                 document.getElementById('label-val-social').innerText = social + '%';
                 document.getElementById('label-val-bani').innerText = bani + '%';
 
-                // Core Logic Calculations:
-                // 1. Immediate Operational Efficiency: increases strongly with AI, moderately with socialisation.
                 const efficiency = Math.round(Math.min(100, (ia * 0.65) + (social * 0.35)));
-
-                // 2. Deep Tacit Memory Erosion: increases with AI, but is strongly mitigated/buffered if Socialisation/Cross-training is high.
                 const erosion = Math.round(ia * (1 - (social / 100)));
-
-                // 3. Organizational Antifragility (Long term survival capabilities):
-                // Highly dependent on Socialisation + low Erosion, and penalized by high external Turbulence (BANI) if socialisation is weak.
                 const antifragility = Math.round(Math.max(5, Math.min(100, (social * 0.8) + ((100 - erosion) * 0.4) - (bani * 0.3))));
 
-                // Update metrics values
                 document.getElementById('score-efficiency').innerText = efficiency + '%';
                 document.getElementById('score-erosion').innerText = erosion + '%';
                 document.getElementById('score-antifragility').innerText = antifragility + '%';
 
-                // Update visual bars
                 document.getElementById('bar-efficiency').style.width = efficiency + '%';
                 document.getElementById('bar-erosion').style.width = erosion + '%';
                 document.getElementById('bar-antifragility').style.width = antifragility + '%';
 
-                // Update colors on risk levels
                 const barErosion = document.getElementById('bar-erosion');
                 if (erosion > 65) {
                     barErosion.className = "bg-red-600 h-full transition-all duration-300 rounded-full";
@@ -952,14 +1040,12 @@
                     barAntifragility.className = "bg-red-600 h-full transition-all duration-300 rounded-full";
                 }
 
-                // Dynamic Advisory diagnostic board logic
                 const diagPanel = document.getElementById('diagnostic-panel-area');
                 const diagIcon = document.getElementById('diagnostic-icon');
                 const diagTitle = document.getElementById('diagnostic-title');
                 const diagDesc = document.getElementById('diagnostic-desc');
 
                 if (erosion > 60 && antifragility < 40) {
-                    // Scenario A: Illusion of competence / fragile tech dependence
                     diagPanel.className = "mt-8 p-5 rounded-xl border border-red-200 bg-red-50/50 flex items-start space-x-3";
                     diagIcon.innerText = "🚨";
                     diagTitle.className = "font-bold text-xs uppercase tracking-wider text-red-900";
@@ -967,7 +1053,6 @@
                     diagDesc.className = "text-xs text-red-800 mt-1 leading-relaxed";
                     diagDesc.innerText = "L'organisation sur-optimise son efficience immédiate par l'IA mais anesthésie sa mémoire tacite profonde. Au moindre imprévu non programmé ou panne système, la rupture sera brutale et le coût d'incurie sera de fait maximisé (Brittleness totale).";
                 } else if (social > 60 && ia > 30 && antifragility > 60) {
-                    // Scenario B: Perfect resilient hybrid integration
                     diagPanel.className = "mt-8 p-5 rounded-xl border border-emerald-200 bg-emerald-50/50 flex items-start space-x-3";
                     diagIcon.innerText = "🛡️";
                     diagTitle.className = "font-bold text-xs uppercase tracking-wider text-emerald-900";
@@ -975,7 +1060,6 @@
                     diagDesc.className = "text-xs text-emerald-800 mt-1 leading-relaxed";
                     diagDesc.innerText = "Équilibre remarquable de l'organisation. L'outil technologique (Operator 5.0) sert d'échafaudage cognitif tandis que la transmission physique directe (compagnonnage, cross-training) reste pleinement sanctuarisée.";
                 } else if (ia < 30 && social < 30) {
-                    // Scenario C: Traditional paralysis
                     diagPanel.className = "mt-8 p-5 rounded-xl border border-stone-200 bg-stone-50 flex items-start space-x-3";
                     diagIcon.innerText = "🏚️";
                     diagTitle.className = "font-bold text-xs uppercase tracking-wider text-stone-900";
@@ -983,7 +1067,6 @@
                     diagDesc.className = "text-xs text-stone-600 mt-1 leading-relaxed";
                     diagDesc.innerText = "Aucun levier activé. L'entreprise subit l'érosion démographique sans aucun support de formation ni d'aide digitale. La perte de l'expert unique signifierait la rupture immédiate de votre chaîne de valeur.";
                 } else {
-                    // Default safe robust middleground
                     diagPanel.className = "mt-8 p-5 rounded-xl border border-amber-200 bg-amber-50/40 flex items-start space-x-3";
                     diagIcon.innerText = "⚖️";
                     diagTitle.className = "font-bold text-xs uppercase tracking-wider text-amber-950";
@@ -998,7 +1081,6 @@
             simSocial.addEventListener('input', calculateEquilibrium);
             simBani.addEventListener('input', calculateEquilibrium);
 
-            // Trigger initial calculation
             calculateEquilibrium();
 
         });
